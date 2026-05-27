@@ -49,10 +49,10 @@ export default function InteractiveLetter() {
             </div>
 
             {/* Address handwriting labels */}
-            <div className="absolute top-1/2 left-6 transform -translate-y-1/2 flex flex-col pl-4">
-              <span className="font-sans text-[10px] tracking-widest uppercase text-amber-700/60 font-medium">To My Favorite Home,</span>
-              <span className="font-cursive text-3xl text-stone-800 tracking-wide mt-1">Adinda Putri Nabillah</span>
-              <span className="font-sans text-[9px] tracking-wide text-amber-800/50 mt-1 italic">A private letter for your birthday</span>
+            <div className="absolute inset-x-5 top-[48%] flex -translate-y-1/2 flex-col pr-12 pl-3 text-left sm:left-6 sm:right-8 sm:top-1/2 sm:pr-14 sm:pl-4">
+              <span className="font-sans text-[8px] tracking-[0.24em] uppercase text-amber-800/80 font-medium sm:text-[10px] sm:tracking-widest">To My Favorite Home,</span>
+              <span className="font-nameplate mt-1 whitespace-nowrap text-[1.72rem] leading-none text-stone-800 sm:text-[2.7rem]">Adinda Putri Nabillah</span>
+              <span className="mt-1 font-sans text-[8px] tracking-wide text-amber-900/65 italic sm:text-[9px]">A private letter for your birthday</span>
             </div>
 
             {/* Wax Seal Toggle Button */}
@@ -106,14 +106,14 @@ export default function InteractiveLetter() {
                   Adinda's Birthday Gift
                 </span>
               </div>
-              <h3 className="font-serif italic text-2xl text-stone-800 tracking-tight text-center">
-                A Letter For You
+              <h3 className="font-serif italic text-2xl text-stone-800 tracking-tight text-center sm:text-[2.1rem]">
+                happy birthday sayang 🤍
               </h3>
               <div className="w-16 h-[1px] bg-gradient-to-r from-transparent via-amber-300 to-transparent mt-2"></div>
             </div>
 
             {/* Actual Cinematic Content Paragraphs */}
-            <div className="space-y-4 font-sans text-sm leading-relaxed text-stone-700/95 font-light antialiased text-center max-w-xs mx-auto">
+            <div className="space-y-4 font-sans text-sm leading-[1.8] text-stone-700/95 font-light antialiased text-center max-w-xs sm:max-w-sm mx-auto">
               <p className="font-medium text-stone-800">
                 “Among all beautiful things in this world, meeting you will always be my favorite.”
               </p>
@@ -125,22 +125,42 @@ export default function InteractiveLetter() {
               </p>
               
               <p>
-                Thank you for your laughter, your kindness, your patience, and every little thing you do without realizing how meaningful it is.
+                it still feels a little unreal to me sometimes… who would’ve thought someone i met from bumble would become this important to my life? honestly, i’m really grateful our paths crossed that day.
               </p>
 
               <p>
-                I hope this birthday brings you happiness as beautiful as the happiness you bring to others.
+                thank you for being such a beautiful part of my days. for all the random conversations, the laughs, the little moments together, and the comfort you give without even realizing it. being with you feels easy, warm, and calm.
+              </p>
+
+              <p>
+                you’ve become someone i genuinely care about so deeply. someone i look for when my day feels heavy, and someone who makes ordinary moments feel much more meaningful.
+              </p>
+
+              <p>
+                on your birthday, i just hope you feel loved, appreciated, and happy - because you truly deserve all of that and more.
+              </p>
+
+              <p>
+                i also hope you’re ready for all the beautiful things waiting for you in the future, and that little by little, you heal from every wound life has ever given you.
+              </p>
+
+              <p>
+                thank you for staying, for being you, and for letting me be part of your life too 🤍
+              </p>
+
+              <p>
+                can’t wait to make more memories with you, birthday girl xixi
               </p>
 
               <p className="font-medium italic text-stone-800 bg-amber-50/50 p-2 rounded-lg border border-amber-100/40">
-                And selfishly, I hope I can continue being part of your future birthdays too.
+                And selfishly, I hope I can continue all your future birthdays too.
               </p>
             </div>
 
             {/* Letter Signature */}
             <div className="flex flex-col items-center justify-center mt-8 pt-4 border-t border-amber-100">
-              <span className="text-[10px] uppercase font-sans tracking-widest text-stone-400">
-                Endlessly Grateful,
+              <span className="text-[10px] uppercase font-sans tracking-widest text-stone-500">
+                Your Future Husband,
               </span>
               <span className="font-cursive text-3.5xl text-amber-600 mt-2 hover:scale-105 transition-transform cursor-pointer">
                 Arif

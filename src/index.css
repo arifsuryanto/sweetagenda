@@ -1,10 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300;400;500;600&family=Alex+Brush&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Great+Vibes&family=Pinyon+Script&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
-  --font-cursive: "Alex Brush", cursive;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-sans: "Montserrat", sans-serif;
+  --font-cursive: "Great Vibes", cursive;
+  --font-nameplate: "Pinyon Script", cursive;
 
   --color-brand-cream: #fbf9f4;
   --color-brand-ivory: #faf6ee;
@@ -39,6 +40,165 @@ html {
 body {
   color: #1c1917;
   overflow-x: hidden;
+}
+
+.envelope-paper {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 26%),
+    radial-gradient(circle at 85% 78%, rgba(193, 147, 67, 0.14) 0, rgba(193, 147, 67, 0) 25%),
+    linear-gradient(180deg, #f6eddc 0%, #ead7ae 100%);
+  position: relative;
+}
+
+.envelope-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.16;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 24%, rgba(129, 92, 36, 0.65) 0 0.9px, transparent 1.1px),
+    radial-gradient(circle at 72% 38%, rgba(129, 92, 36, 0.45) 0 0.8px, transparent 1px),
+    radial-gradient(circle at 44% 72%, rgba(129, 92, 36, 0.5) 0 0.8px, transparent 1px),
+    radial-gradient(circle at 82% 62%, rgba(129, 92, 36, 0.45) 0 0.8px, transparent 1px);
+  background-size: 120px 120px, 140px 140px, 160px 160px, 110px 110px;
+}
+
+.envelope-string {
+  background: linear-gradient(180deg, #b28956 0%, #7d5a31 50%, #b28956 100%);
+  box-shadow: 0 1px 3px rgba(88, 58, 27, 0.28);
+}
+
+.hero-opening-background {
+  background-image:
+    linear-gradient(180deg, rgba(250, 246, 238, 0.9) 0%, rgba(250, 246, 238, 0.78) 42%, rgba(250, 246, 238, 0.93) 100%),
+    url("./assets/opening.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+
+.floral-opening-pattern {
+  background-image:
+    radial-gradient(circle at 14% 24%, rgba(193, 147, 67, 0.12) 0 1.1px, transparent 1.4px),
+    radial-gradient(circle at 82% 30%, rgba(193, 147, 67, 0.1) 0 1px, transparent 1.3px),
+    radial-gradient(circle at 30% 78%, rgba(129, 92, 36, 0.08) 0 0.9px, transparent 1.2px),
+    radial-gradient(circle at 72% 74%, rgba(129, 92, 36, 0.08) 0 0.9px, transparent 1.2px),
+    url("./assets/floral-opening-bouquet.jpg"),
+    url("./assets/floral-corner-ornament.svg");
+  background-size: auto, auto, auto, auto, cover, 140px 140px;
+  background-position:
+    0 0,
+    0 0,
+    0 0,
+    0 0,
+    center center,
+    right -12px bottom -10px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.section-bg-about {
+  background-image: url("./assets/floral-frame-sage.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.section-bg-memories {
+  background-image: url("./assets/floral-lineart-blush.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.section-bg-agenda {
+  background-image:
+    linear-gradient(180deg, rgba(251, 249, 244, 0.86) 0%, rgba(255, 253, 248, 0.94) 100%),
+    url("./assets/floral-opening-bouquet.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.section-bg-countdown {
+  background-image:
+    linear-gradient(180deg, rgba(26, 20, 18, 0.66) 0%, rgba(26, 20, 18, 0.3) 100%),
+    url("./assets/floral-border-noir.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.section-bg-letter {
+  background-image: url("./assets/floral-frame-plum.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.section-bg-wishes {
+  background-image: url("./assets/floral-watercolor-mint.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.section-bg-coda-accent {
+  background-image:
+    linear-gradient(90deg, rgba(250, 246, 238, 0.88) 0%, rgba(250, 246, 238, 0.42) 24%, rgba(250, 246, 238, 0.72) 52%, rgba(250, 246, 238, 0.96) 100%),
+    url("./assets/lily-photo-dark.jpg");
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+
+.section-bg-coda-romance {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%),
+    url("./assets/floral-frame-sage.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 640px) {
+  .hero-opening-background {
+    background-position: center bottom;
+    background-size: cover;
+  }
+
+  .floral-opening-pattern {
+    background-size: auto, auto, auto, auto, cover, 96px 96px;
+    background-position:
+      0 0,
+      0 0,
+      0 0,
+      0 0,
+      center 24px,
+      right -10px bottom -6px;
+    opacity: 0.48;
+  }
+
+  .section-bg-about {
+    background-position: 62% center;
+  }
+
+  .section-bg-letter {
+    background-position: 55% center;
+  }
+
+  .section-bg-agenda {
+    background-position: 58% center;
+  }
+
+  .section-bg-coda-accent {
+    background-position: 26% center;
+  }
+
+  .section-bg-coda-romance {
+    background-position: 58% center;
+  }
 }
 
 /* Elegant scrollbar details */

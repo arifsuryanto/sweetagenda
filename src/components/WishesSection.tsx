@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Heart, Sparkles, Send, CheckCircle2 } from "lucide-react";
+import { Heart, Sparkles } from "lucide-react";
 
 interface FloatingStar {
   id: number;
@@ -12,16 +12,13 @@ interface FloatingStar {
 }
 
 export default function WishesSection() {
-  const [wishes, setWishes] = useState<string[]>([
+  const [wishes] = useState<string[]>([
     "I wish your days are always filled with peace. ✨",
     "I wish your dreams slowly become reality. 🌸",
     "I wish you always find reasons to smile. 😊",
     "And most importantly, I wish you know how loved you truly are. ❤️"
   ]);
 
-  const [response, setResponse] = useState("");
-  const [responseList, setResponseList] = useState<{ id: string; text: string; date: string }[]>([]);
-  const [sentSuccess, setSentSuccess] = useState(false);
   const [floatingStars, setFloatingStars] = useState<FloatingStar[]>([]);
   const [burstCount, setBurstCount] = useState(0);
 
@@ -49,26 +46,6 @@ export default function WishesSection() {
     }, 2000);
   };
 
-  const handleSendResponse = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!response.trim()) return;
-
-    const newResponse = {
-      id: Date.now().toString(),
-      text: response,
-      date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    };
-
-    setResponseList([newResponse, ...responseList]);
-    setResponse("");
-    setSentSuccess(true);
-    triggerLoveBurst();
-
-    setTimeout(() => {
-      setSentSuccess(false);
-    }, 4000);
-  };
-
   return (
     <div className="w-full relative px-1 py-4 flex flex-col items-center">
       {/* 1. Static Wishes list presented as elegant golden scroll paper */}
@@ -86,7 +63,7 @@ export default function WishesSection() {
           <h3 className="font-serif italic text-2xl text-amber-100 tracking-tight">
             My Wishes For You
           </h3>
-          <p className="font-mono text-[9px] uppercase tracking-wider text-amber-400/80 mt-1">
+          <p className="font-mono text-[9px] uppercase tracking-wider text-amber-300 mt-1">
             Sent with infinite devotion
           </p>
           <div className="w-12 h-[1px] bg-amber-400/40 my-4"></div>
@@ -124,7 +101,7 @@ export default function WishesSection() {
             <Sparkles className="h-3.5 w-3.5 text-amber-700 animate-pulse" />
           </button>
 
-          <span className="font-sans text-[9px] text-amber-400/60 mt-2 hover:underline cursor-pointer tracking-wider uppercase">
+          <span className="font-sans text-[9px] text-amber-300/90 mt-2 hover:underline cursor-pointer tracking-wider uppercase">
             {burstCount === 0 
               ? "Tap to send a shower of hearts to Arif" 
               : `You have sent ${burstCount} shower${burstCount > 1 ? "s" : ""} of love!`}
@@ -155,77 +132,6 @@ export default function WishesSection() {
             </AnimatePresence>
           </div>
         </div>
-      </div>
-
-      {/* 2. Cozy Love Response Board (Interactive replies) */}
-      <div className="w-full max-w-sm mt-8 border border-amber-200/40 bg-white/75 backdrop-blur-md rounded-2xl p-6 shadow-xl relative">
-        <div className="absolute inset-x-0 -top-px h-[1px] bg-gradient-to-r from-transparent via-amber-300 to-transparent"></div>
-        
-        <h4 className="font-serif text-center text-stone-800 font-medium text-lg italic mb-2">
-          Reply to Arif
-        </h4>
-        <p className="font-sans text-[10px] text-center text-stone-400 uppercase tracking-widest mb-4">
-          Leave a message on this screen
-        </p>
-
-        <form onSubmit={handleSendResponse} className="flex flex-col gap-3">
-          <textarea
-            value={response}
-            onChange={(e) => setResponse(e.target.value)}
-            placeholder="Type your response or send a kiss back..."
-            className="w-full h-20 bg-stone-50 border border-stone-200 rounded-xl p-3 text-xs sm:text-sm font-sans focus:outline-none focus:border-amber-400 focus:bg-amber-50/10 placeholder-stone-400 text-stone-800 transition-all resize-none"
-            maxLength={140}
-          />
-          <button
-            type="submit"
-            className="flex items-center justify-center gap-1.5 bg-stone-900 hover:bg-stone-800 text-stone-100 font-semibold uppercase tracking-wider text-[11px] py-2.5 px-4 rounded-xl transition-all shadow-md hover:shadow-lg focus:ring-1 focus:ring-amber-200 overflow-hidden"
-          >
-            <span>Send Message</span>
-            <Send className="h-3 w-3 text-amber-300" />
-          </button>
-        </form>
-
-        <AnimatePresence>
-          {sentSuccess && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="mt-3 flex items-center gap-1.5 justify-center rounded-lg bg-teal-50 border border-teal-200 text-teal-700 py-1.5 px-3 text-[11px]"
-            >
-              <CheckCircle2 className="h-3.5 w-3.5 text-teal-500 shrink-0" />
-              <span>Message saved and sent! Sending cozy hearts now.</span>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Display response notes */}
-        {responseList.length > 0 && (
-          <div className="mt-6 pt-5 border-t border-stone-100 space-y-3 max-h-48 overflow-y-auto pr-1">
-            <span className="text-[9px] uppercase font-sans tracking-widest text-stone-400 block font-semibold mb-2">
-              Conversations ({responseList.length})
-            </span>
-            <AnimatePresence>
-              {responseList.map((item) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0 }}
-                  className="bg-amber-50/40 border border-amber-200/20 p-2.5 rounded-xl shadow-xs relative overflow-hidden"
-                >
-                  <p className="font-sans text-xs text-stone-700 font-light pr-6 break-words leading-relaxed text-left">
-                    {item.text}
-                  </p>
-                  <div className="flex justify-between items-center mt-1.5 text-[9px] font-mono text-amber-800/60">
-                    <span className="font-medium">Adinda Putri</span>
-                    <span>{item.date}</span>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-        )}
       </div>
     </div>
   );
