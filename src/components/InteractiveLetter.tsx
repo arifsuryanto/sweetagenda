@@ -152,9 +152,9 @@ export default function InteractiveLetter() {
                 can’t wait to make more memories with you, birthday girl xixi
               </p>
 
-              <p className="font-medium italic text-stone-800 bg-amber-50/50 p-2 rounded-lg border border-amber-100/40">
-                And selfishly, I hope I can continue all your future birthdays too.
-              </p>
+              {/* Secret message hidden from the rendered page:
+                  And selfishly, I hope I can continue all your future birthdays too.
+              */}
             </div>
 
             {/* Letter Signature */}
