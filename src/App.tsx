@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   Music,
 } from "lucide-react";
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 import LilyParticles from "./components/LilyParticles";
 import AudioPlayer from "./components/AudioPlayer";
@@ -564,6 +565,7 @@ export default function App() {
         </section>
 
       </main>
+      <SpeedInsights />
     </div>
   );
 }
